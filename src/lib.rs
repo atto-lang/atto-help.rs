@@ -22,7 +22,7 @@ pub struct Entry<'a> {
 pub const REGISTRY: &str = include_str!("../registry/commands.tsv");
 
 pub fn parse(input: &str) -> Result<Vec<Entry<'_>>, &'static str> {
-    if input.is_empty() || input.len() > 65536 || !input.ends_with('\n') {
+    if input.is_empty() || input.len() > 65536 || !input.ends_with('\n') || input.as_bytes().contains(&b'\r') {
         return Err("invalid registry size or termination");
     }
     let mut entries = Vec::new();
@@ -54,6 +54,16 @@ pub fn parse(input: &str) -> Result<Vec<Entry<'_>>, &'static str> {
     Ok(entries)
 }
 
+/// Check a supplied canonical snapshot without fetching anything or executing tools.
+pub fn verify_snapshot(canonical: &str) -> Result<(), &'static str> {
+    parse(canonical)?;
+    parse(REGISTRY)?;
+    if canonical != REGISTRY {
+        return Err("canonical registry differs from embedded snapshot");
+    }
+    Ok(())
+}
+
 pub fn lookup<'a>(entries: &[Entry<'a>], name: &str) -> Option<Entry<'a>> {
     entries.binary_search_by(|entry| entry.name.cmp(name)).ok().map(|i| entries[i].clone())
 }
@@ -76,6 +86,7 @@ mod tests {
             assert!(lookup(&entries, absent).is_none());
         }
         assert_eq!(lookup(&entries, "format").unwrap().status, Status::Proposal);
+        assert_eq!(lookup(&entries, "help").unwrap().status, Status::Source);
     }
     #[test]
     fn reject_invalid_registry() {
