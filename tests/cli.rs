@@ -6,8 +6,11 @@ fn run(args: &[&str]) -> std::process::Output {
 fn exact_status_and_no_false_success() {
     let result = run(&["format"]);
     assert!(result.status.success());
-    assert_eq!(result.stdout, b"[proposal] atto format ARGS...\n");
+    assert_eq!(result.stdout, b"[extension] atto format ARGS...\n");
     assert!(result.stderr.is_empty());
+    let proposal = run(&["docs"]);
+    assert!(proposal.status.success());
+    assert_eq!(proposal.stdout, b"[proposal] atto docs [--markdown]\n");
     for args in [&["unknown"][..], &["check", "--bad"][..], &["CHECK"][..]] {
         let result = run(args);
         assert_eq!(result.status.code(), Some(2));
