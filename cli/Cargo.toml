@@ -1,0 +1,15 @@
+[package]
+name = "atto-help-cli"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+publish = false
+
+[workspace]
+
+[dependencies]
+atto-help = { path = ".." }
+
+[[bin]]
+name = "atto-help"
+path = "src/main.rs"
