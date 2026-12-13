@@ -5,7 +5,7 @@ use std::{fs::File, io::Read};
 fn each_row_change_is_detected() {
     assert!(verify_snapshot(REGISTRY).is_ok());
     let rows: Vec<_> = REGISTRY.lines().collect();
-    assert_eq!(rows.len(), 22);
+    assert_eq!(rows.len(), 25);
     assert_eq!(atto_help::lookup(&parse(REGISTRY).unwrap(), "docs").unwrap().status, atto_help::Status::Proposal);
     for (i, row) in rows.iter().enumerate() {
         let mut changed = rows.clone();

@@ -85,7 +85,7 @@ mod tests {
         for absent in ["", "CHECK", "che", "check-extra", "--help"] {
             assert!(lookup(&entries, absent).is_none());
         }
-        assert_eq!(lookup(&entries, "format").unwrap().status, Status::Proposal);
+        assert_eq!(lookup(&entries, "format").unwrap().status, Status::Extension);
         assert_eq!(lookup(&entries, "help").unwrap().status, Status::Source);
     }
     #[test]
