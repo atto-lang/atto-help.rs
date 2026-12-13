@@ -20,3 +20,5 @@ jobs:
       - run: cargo test --locked
       - run: cargo test --locked --release
       - run: cargo run --locked -- check
+      - run: cargo test --manifest-path cli/Cargo.toml --locked
+      - run: cargo run --manifest-path cli/Cargo.toml --locked -- check
